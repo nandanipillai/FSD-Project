@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduManage – Project Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.7; }
+
+  .hero { background: linear-gradient(135deg, #3730a3 0%, #4f46e5 50%, #6366f1 100%); color: white; padding: 60px 40px; text-align: center; }
+  .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 8px; }
+  .hero p { font-size: 1.15rem; opacity: 0.85; margin-bottom: 24px; }
+  .hero .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+
+  .toc { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 32px; margin-bottom: 36px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .toc h2 { font-size: 1rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 6px; }
+  .toc a { color: #4f46e5; text-decoration: none; font-weight: 500; }
+  .toc a:hover { text-decoration: underline; }
+
+  h2.section { font-size: 1.5rem; font-weight: 800; color: #1e293b; margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center; gap: 10px; }
+  h2.section .num { background: #4f46e5; color: white; width: 28px; height: 28px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h3 { font-size: 1.05rem; font-weight: 700; color: #334155; margin: 20px 0 8px; }
+
+  .card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .card p { color: #475569; }
+
+  .highlight { background: #eff6ff; border-left: 4px solid #4f46e5; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 16px 0; }
+  .highlight.green { background: #f0fdf4; border-color: #22c55e; }
+  .highlight.yellow { background: #fffbeb; border-color: #f59e0b; }
+  .highlight.red { background: #fef2f2; border-color: #ef4444; }
+
+  pre { background: #1e293b; color: #e2e8f0; border-radius: 10px; padding: 20px 24px; overflow-x: auto; margin: 12px 0; font-size: 0.88rem; line-height: 1.6; }
+  code { font-family: 'Cascadia Code', 'Consolas', monospace; }
+  pre code { color: #e2e8f0; }
+  .cmd { color: #86efac; }
+  .cmt { color: #94a3b8; }
+  .str { color: #fda4af; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  .role-card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+  .role-card h4 { font-weight: 700; margin-bottom: 8px; }
+  .role-card.admin h4 { color: #4f46e5; }
+  .role-card.student h4 { color: #0891b2; }
+  .role-card ul { padding-left: 18px; color: #475569; font-size: 0.92rem; }
+  .role-card li { margin-bottom: 4px; }
+
+  .cred-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .cred-table th { background: #f1f5f9; padding: 10px 16px; text-align: left; font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+  .cred-table td { padding: 12px 16px; border-top: 1px solid #f1f5f9; font-size: 0.92rem; }
+  .cred-table tr:hover td { background: #f8fafc; }
+
+  .api-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88rem; }
+  .api-table th { background: #1e293b; color: #e2e8f0; padding: 10px 14px; text-align: left; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .api-table td { padding: 10px 14px; border-top: 1px solid #f1f5f9; }
+  .method { font-weight: 700; font-family: monospace; font-size: 0.8rem; padding: 2px 8px; border-radius: 4px; }
+  .get { background: #dcfce7; color: #15803d; }
+  .post { background: #dbeafe; color: #1d4ed8; }
+  .put { background: #fef9c3; color: #854d0e; }
+  .delete { background: #fee2e2; color: #991b1b; }
+
+  .file-tree { background: #1e293b; color: #e2e8f0; border-radius: 10px; padding: 20px 24px; font-family: monospace; font-size: 0.85rem; line-height: 1.9; }
+  .tree-dir { color: #93c5fd; font-weight: 700; }
+  .tree-file { color: #bbf7d0; }
+  .tree-dim { color: #64748b; }
+
+  .step { display: flex; gap: 16px; margin-bottom: 20px; }
+  .step-num { background: #4f46e5; color: white; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .step-body h4 { font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+  .step-body p, .step-body ul { color: #475569; font-size: 0.93rem; }
+
+  .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .tech-item { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; text-align: center; }
+  .tech-item .icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .tech-item .name { font-weight: 700; font-size: 0.88rem; color: #1e293b; }
+  .tech-item .role { font-size: 0.75rem; color: #94a3b8; }
+
+  .schema-block { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 18px 22px; font-family: monospace; font-size: 0.83rem; line-height: 1.7; }
+  .sk { color: #7dd3fc; }
+  .sv { color: #86efac; }
+  .sc { color: #94a3b8; }
+
+  .faq-item { border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+  .faq-q { background: #f8fafc; padding: 14px 18px; font-weight: 700; color: #334155; font-size: 0.93rem; }
+  .faq-a { padding: 14px 18px; color: #475569; font-size: 0.92rem; border-top: 1px solid #e2e8f0; background: white; }
+  .faq-a pre { margin: 8px 0 0; }
+
+  .footer { background: #1e293b; color: #94a3b8; text-align: center; padding: 32px; margin-top: 60px; font-size: 0.88rem; }
+  .footer strong { color: #e2e8f0; }
+
+  @media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>📚 EduManage</h1>
+  <p>School Management System — Final Year Project Guide</p>
+  <div class="badges">
+    <span class="badge">MongoDB</span>
+    <span class="badge">Express.js</span>
+    <span class="badge">React.js</span>
+    <span class="badge">Node.js</span>
+    <span class="badge">JWT Auth</span>
+    <span class="badge">Tailwind CSS</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2>📋 Table of Contents</h2>
+    <ol>
+      <li><a href="#quickstart">Quick Start (One Click)</a></li>
+      <li><a href="#manual">Manual Setup (Step by Step)</a></li>
+      <li><a href="#credentials">Login Credentials</a></li>
+      <li><a href="#tech">Tech Stack</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#structure">Project Structure</a></li>
+      <li><a href="#database">Database Schema</a></li>
+      <li><a href="#api">API Endpoints</a></li>
+      <li><a href="#pages">Pages Overview</a></li>
+      <li><a href="#faq">Troubleshooting / FAQ</a></li>
+      <li><a href="#viva">Viva Tips</a></li>
+    </ol>
+  </div>
+
+  <!-- QUICK START -->
+  <h2 class="section" id="quickstart"><span class="num">1</span> Quick Start (One Click)</h2>
+  <div class="highlight green">
+    <strong>Easiest way to run the app:</strong> Just double-click <code>START-APP.bat</code> in the project folder. It starts MongoDB, the backend, the frontend, and opens the browser automatically.
+  </div>
+  <div class="card">
+    <h3>📁 File Location</h3>
+    <pre><code><span class="cmd">C:\Users\rahul\Desktop\FSD-Project\START-APP.bat</span></code></pre>
+    <p>Double-click this file → everything starts → browser opens at <strong>http://localhost:5173</strong></p>
+  </div>
+
+  <!-- MANUAL SETUP -->
+  <h2 class="section" id="manual"><span class="num">2</span> Manual Setup (Step by Step)</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>Start MongoDB</h4>
+      <p>Open a terminal and run:</p>
+      <pre><code><span class="cmd">"C:\Users\rahul\AppData\Local\mongodb\mongodb-win32-x86_64-windows-7.0.14\bin\mongod.exe" --dbpath "C:\Users\rahul\AppData\Local\mongodb\data\db" --port 27017</span></code></pre>
+      <p>Keep this terminal open. You'll see <em>"Waiting for connections"</em> when it's ready.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>Seed the Database (First time only)</h4>
+      <pre><code><span class="cmd">cd C:\Users\rahul\Desktop\FSD-Project\server
+node seed/seed.js</span></code></pre>
+      <p>This creates 10 students, 5 teachers, 220 attendance records, and 50 results.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>Start the Backend Server (New terminal)</h4>
+      <pre><code><span class="cmd">cd C:\Users\rahul\Desktop\FSD-Project\server
+npm run dev</span></code></pre>
+      <p>Runs on <strong>http://localhost:5000</strong>. You'll see <em>"MongoDB Connected"</em>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h4>Start the Frontend (New terminal)</h4>
+      <pre><code><span class="cmd">cd C:\Users\rahul\Desktop\FSD-Project\client
+npm run dev</span></code></pre>
+      <p>Runs on <strong>http://localhost:5173</strong>. Open this in your browser.</p>
+    </div>
+  </div>
+
+  <!-- CREDENTIALS -->
+  <h2 class="section" id="credentials"><span class="num">3</span> Login Credentials</h2>
+  <table class="cred-table">
+    <thead><tr><th>Role</th><th>Email</th><th>Password</th><th>Access</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Admin</strong></td><td>admin@school.com</td><td>password123</td><td>Full access — all pages</td></tr>
+      <tr><td><strong>Student</strong></td><td>student@school.com</td><td>password123</td><td>Own attendance &amp; results only</td></tr>
+      <tr><td><strong>Student</strong></td><td>arjun@school.com</td><td>password123</td><td>Arjun Sharma's account</td></tr>
+      <tr><td><strong>Student</strong></td><td>priya@school.com</td><td>password123</td><td>Priya Patel's account</td></tr>
+    </tbody>
+  </table>
+  <div class="highlight yellow">
+    <strong>Note:</strong> All 10 student accounts use <code>password123</code>. Their emails follow the pattern <code>firstname@school.com</code>.
+  </div>
+
+  <!-- TECH STACK -->
+  <h2 class="section" id="tech"><span class="num">4</span> Tech Stack</h2>
+  <div class="tech-grid">
+    <div class="tech-item"><div class="icon">🍃</div><div class="name">MongoDB</div><div class="role">Database</div></div>
+    <div class="tech-item"><div class="icon">⚡</div><div class="name">Express.js</div><div class="role">Backend Framework</div></div>
+    <div class="tech-item"><div class="icon">⚛️</div><div class="name">React 18</div><div class="role">Frontend UI</div></div>
+    <div class="tech-item"><div class="icon">🟩</div><div class="name">Node.js</div><div class="role">Runtime</div></div>
+    <div class="tech-item"><div class="icon">🔐</div><div class="name">JWT</div><div class="role">Authentication</div></div>
+    <div class="tech-item"><div class="icon">🔒</div><div class="name">bcryptjs</div><div class="role">Password Hashing</div></div>
+    <div class="tech-item"><div class="icon">🎨</div><div class="name">Tailwind CSS</div><div class="role">Styling</div></div>
+    <div class="tech-item"><div class="icon">📊</div><div class="name">Recharts</div><div class="role">Charts</div></div>
+    <div class="tech-item"><div class="icon">🔀</div><div class="name">React Router</div><div class="role">Routing</div></div>
+    <div class="tech-item"><div class="icon">📡</div><div class="name">Axios</div><div class="role">HTTP Client</div></div>
+    <div class="tech-item"><div class="icon">⚡</div><div class="name">Vite</div><div class="role">Build Tool</div></div>
+    <div class="tech-item"><div class="icon">🗃️</div><div class="name">Mongoose</div><div class="role">ODM</div></div>
+  </div>
+
+  <!-- FEATURES -->
+  <h2 class="section" id="features"><span class="num">5</span> Features</h2>
+  <div class="grid-2">
+    <div class="role-card admin">
+      <h4>👑 Admin Features</h4>
+      <ul>
+        <li>Secure login with JWT</li>
+        <li>Dashboard with charts &amp; stats</li>
+        <li>Add / Edit / Delete Students</li>
+        <li>Add / Edit / Delete Teachers</li>
+        <li>Bulk attendance marking by date</li>
+        <li>View all attendance records</li>
+        <li>Add / Edit / Delete Results</li>
+        <li>Filter results by subject</li>
+        <li>Auto grade calculation (A+ → F)</li>
+        <li>About School page</li>
+      </ul>
+    </div>
+    <div class="role-card student">
+      <h4>🎓 Student Features</h4>
+      <ul>
+        <li>Secure login with JWT</li>
+        <li>Personal dashboard</li>
+        <li>Attendance % with radial chart</li>
+        <li>Day-by-day attendance history</li>
+        <li>Filter attendance by month</li>
+        <li>Subject-wise results</li>
+        <li>Performance radar chart</li>
+        <li>Best / Worst subject highlight</li>
+        <li>Marks progress bars</li>
+        <li>About School page</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PROJECT STRUCTURE -->
+  <h2 class="section" id="structure"><span class="num">6</span> Project Structure</h2>
+  <div class="file-tree">
+<span class="tree-dir">FSD-Project/</span><br>
+├── <span class="tree-file">START-APP.bat</span>          <span class="tree-dim">← Double-click to run everything</span><br>
+├── <span class="tree-file">GUIDE.html</span>             <span class="tree-dim">← This file</span><br>
+├── <span class="tree-file">README.md</span><br>
+│<br>
+├── <span class="tree-dir">server/</span>                  <span class="tree-dim">← Express Backend</span><br>
+│   ├── <span class="tree-file">server.js</span>           <span class="tree-dim">← Entry point</span><br>
+│   ├── <span class="tree-file">.env</span>                <span class="tree-dim">← Environment variables</span><br>
+│   ├── <span class="tree-dir">config/</span><br>
+│   │   └── <span class="tree-file">db.js</span>           <span class="tree-dim">← MongoDB connection</span><br>
+│   ├── <span class="tree-dir">models/</span>              <span class="tree-dim">← Mongoose Schemas</span><br>
+│   │   ├── <span class="tree-file">User.js</span><br>
+│   │   ├── <span class="tree-file">Student.js</span><br>
+│   │   ├── <span class="tree-file">Teacher.js</span><br>
+│   │   ├── <span class="tree-file">Attendance.js</span><br>
+│   │   └── <span class="tree-file">Result.js</span><br>
+│   ├── <span class="tree-dir">controllers/</span>         <span class="tree-dim">← Business Logic</span><br>
+│   │   ├── <span class="tree-file">authController.js</span><br>
+│   │   ├── <span class="tree-file">studentController.js</span><br>
+│   │   ├── <span class="tree-file">teacherController.js</span><br>
+│   │   ├── <span class="tree-file">attendanceController.js</span><br>
+│   │   └── <span class="tree-file">resultController.js</span><br>
+│   ├── <span class="tree-dir">routes/</span>              <span class="tree-dim">← API Routes</span><br>
+│   │   ├── <span class="tree-file">authRoutes.js</span><br>
+│   │   ├── <span class="tree-file">studentRoutes.js</span><br>
+│   │   ├── <span class="tree-file">teacherRoutes.js</span><br>
+│   │   ├── <span class="tree-file">attendanceRoutes.js</span><br>
+│   │   └── <span class="tree-file">resultRoutes.js</span><br>
+│   ├── <span class="tree-dir">middleware/</span><br>
+│   │   └── <span class="tree-file">authMiddleware.js</span>   <span class="tree-dim">← JWT + Role check</span><br>
+│   └── <span class="tree-dir">seed/</span><br>
+│       └── <span class="tree-file">seed.js</span>         <span class="tree-dim">← Sample data script</span><br>
+│<br>
+└── <span class="tree-dir">client/</span>                  <span class="tree-dim">← React Frontend</span><br>
+    ├── <span class="tree-dir">src/</span><br>
+    │   ├── <span class="tree-file">App.jsx</span>         <span class="tree-dim">← Routes</span><br>
+    │   ├── <span class="tree-dir">context/</span><br>
+    │   │   └── <span class="tree-file">AuthContext.jsx</span> <span class="tree-dim">← Global auth state</span><br>
+    │   ├── <span class="tree-dir">components/</span><br>
+    │   │   ├── <span class="tree-file">Layout.jsx</span>   <span class="tree-dim">← Sidebar + Navbar wrapper</span><br>
+    │   │   ├── <span class="tree-file">Sidebar.jsx</span><br>
+    │   │   ├── <span class="tree-file">Navbar.jsx</span><br>
+    │   │   ├── <span class="tree-file">StatCard.jsx</span><br>
+    │   │   └── <span class="tree-file">ProtectedRoute.jsx</span><br>
+    │   ├── <span class="tree-dir">pages/</span><br>
+    │   │   ├── <span class="tree-file">Login.jsx</span><br>
+    │   │   ├── <span class="tree-file">About.jsx</span><br>
+    │   │   ├── <span class="tree-dir">admin/</span><br>
+    │   │   │   ├── <span class="tree-file">Dashboard.jsx</span><br>
+    │   │   │   ├── <span class="tree-file">Students.jsx</span><br>
+    │   │   │   ├── <span class="tree-file">Teachers.jsx</span><br>
+    │   │   │   ├── <span class="tree-file">Attendance.jsx</span><br>
+    │   │   │   └── <span class="tree-file">Results.jsx</span><br>
+    │   │   └── <span class="tree-dir">student/</span><br>
+    │   │       ├── <span class="tree-file">StudentDashboard.jsx</span><br>
+    │   │       ├── <span class="tree-file">StudentAttendance.jsx</span><br>
+    │   │       └── <span class="tree-file">StudentResults.jsx</span><br>
+    │   └── <span class="tree-dir">services/</span><br>
+    │       └── <span class="tree-file">api.js</span>      <span class="tree-dim">← All Axios API calls</span><br>
+  </div>
+
+  <!-- DATABASE SCHEMA -->
+  <h2 class="section" id="database"><span class="num">7</span> Database Schema</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Users Collection</h3>
+      <div class="schema-block">
+{<br>
+&nbsp;&nbsp;<span class="sk">name</span>:      <span class="sv">String</span>,<br>
+&nbsp;&nbsp;<span class="sk">email</span>:     <span class="sv">String</span> <span class="sc">(unique)</span>,<br>
+&nbsp;&nbsp;<span class="sk">password</span>: <span class="sv">String</span> <span class="sc">(bcrypt hashed)</span>,<br>
+&nbsp;&nbsp;<span class="sk">role</span>:     <span class="sv">"admin" | "student"</span>,<br>
+&nbsp;&nbsp;<span class="sk">studentId</span>: <span class="sv">ObjectId ref Student</span><br>
+}
+      </div>
+    </div>
+    <div>
+      <h3>Students Collection</h3>
+      <div class="schema-block">
+{<br>
+&nbsp;&nbsp;<span class="sk">name</span>:    <span class="sv">String</span>,<br>
+&nbsp;&nbsp;<span class="sk">rollNo</span>: <span class="sv">String</span> <span class="sc">(unique)</span>,<br>
+&nbsp;&nbsp;<span class="sk">class</span>:  <span class="sv">String</span>,<br>
+&nbsp;&nbsp;<span class="sk">email</span>:  <span class="sv">String</span> <span class="sc">(unique)</span>,<br>
+&nbsp;&nbsp;<span class="sk">phone</span>:  <span class="sv">String</span>,<br>
+&nbsp;&nbsp;<span class="sk">address</span>: <span class="sv">String</span><br>
+}
+      </div>
+    </div>
+    <div>
+      <h3>Teachers Collection</h3>
+      <div class="schema-block">
+{<br>
+&nbsp;&nbsp;<span class="sk">name</span>:          <span class="sv">String</span>,<br>
+&nbsp;&nbsp;<span class="sk">subject</span>:       <span class="sv">String</span>,<br>
+&nbsp;&nbsp;<span class="sk">email</span>:         <span class="sv">String</span> <span class="sc">(unique)</span>,<br>
+&nbsp;&nbsp;<span class="sk">phone</span>:         <span class="sv">String</span>,<br>
+&nbsp;&nbsp;<span class="sk">qualification</span>: <span class="sv">String</span><br>
+}
+      </div>
+    </div>
+    <div>
+      <h3>Attendance Collection</h3>
+      <div class="schema-block">
+{<br>
+&nbsp;&nbsp;<span class="sk">studentId</span>: <span class="sv">ObjectId ref Student</span>,<br>
+&nbsp;&nbsp;<span class="sk">date</span>:      <span class="sv">String</span> <span class="sc">("YYYY-MM-DD")</span>,<br>
+&nbsp;&nbsp;<span class="sk">status</span>:   <span class="sv">"present" | "absent"</span><br>
+}
+      </div>
+    </div>
+    <div>
+      <h3>Results Collection</h3>
+      <div class="schema-block">
+{<br>
+&nbsp;&nbsp;<span class="sk">studentId</span>: <span class="sv">ObjectId ref Student</span>,<br>
+&nbsp;&nbsp;<span class="sk">subject</span>:   <span class="sv">String</span>,<br>
+&nbsp;&nbsp;<span class="sk">marks</span>:     <span class="sv">Number</span> <span class="sc">(0–100)</span>,<br>
+&nbsp;&nbsp;<span class="sk">grade</span>:     <span class="sv">String</span> <span class="sc">(auto-calculated)</span>,<br>
+&nbsp;&nbsp;<span class="sk">examType</span>:  <span class="sv">String</span><br>
+}
+      </div>
+    </div>
+    <div>
+      <h3>Grade Calculation</h3>
+      <div class="schema-block">
+<span class="sc">// Auto-computed on save</span><br>
+marks &gt;= 90 → <span class="sv">A+</span><br>
+marks &gt;= 80 → <span class="sv">A</span><br>
+marks &gt;= 70 → <span class="sv">B</span><br>
+marks &gt;= 60 → <span class="sv">C</span><br>
+marks &gt;= 50 → <span class="sv">D</span><br>
+marks &lt;  50 → <span class="sv">F</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- API ENDPOINTS -->
+  <h2 class="section" id="api"><span class="num">8</span> API Endpoints</h2>
+  <h3>Auth</h3>
+  <table class="api-table">
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/auth/login</code></td><td>None</td><td>Login, returns JWT token</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/auth/me</code></td><td>Any</td><td>Get current logged-in user</td></tr>
+    </tbody>
+  </table>
+  <h3>Students</h3>
+  <table class="api-table">
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/students</code></td><td>Any</td><td>Get all students</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/students/:id</code></td><td>Any</td><td>Get student by ID</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/students</code></td><td>Admin</td><td>Create student (also creates user account)</td></tr>
+      <tr><td><span class="method put">PUT</span></td><td><code>/api/students/:id</code></td><td>Admin</td><td>Update student</td></tr>
+      <tr><td><span class="method delete">DELETE</span></td><td><code>/api/students/:id</code></td><td>Admin</td><td>Delete student + their user account</td></tr>
+    </tbody>
+  </table>
+  <h3>Teachers</h3>
+  <table class="api-table">
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/teachers</code></td><td>Any</td><td>Get all teachers</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/teachers</code></td><td>Admin</td><td>Create teacher</td></tr>
+      <tr><td><span class="method put">PUT</span></td><td><code>/api/teachers/:id</code></td><td>Admin</td><td>Update teacher</td></tr>
+      <tr><td><span class="method delete">DELETE</span></td><td><code>/api/teachers/:id</code></td><td>Admin</td><td>Delete teacher</td></tr>
+    </tbody>
+  </table>
+  <h3>Attendance</h3>
+  <table class="api-table">
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/attendance</code></td><td>Any</td><td>Get all records (filterable by studentId, date)</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/attendance/student/:id</code></td><td>Any</td><td>Get student's attendance with % calculation</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/attendance</code></td><td>Admin</td><td>Mark single attendance (upsert)</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/attendance/bulk</code></td><td>Admin</td><td>Mark attendance for all students at once</td></tr>
+      <tr><td><span class="method delete">DELETE</span></td><td><code>/api/attendance/:id</code></td><td>Admin</td><td>Delete record</td></tr>
+    </tbody>
+  </table>
+  <h3>Results</h3>
+  <table class="api-table">
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/results</code></td><td>Any</td><td>Get all results (filterable by studentId)</td></tr>
+      <tr><td><span class="method get">GET</span></td><td><code>/api/results/student/:id</code></td><td>Any</td><td>Get student's results with average</td></tr>
+      <tr><td><span class="method post">POST</span></td><td><code>/api/results</code></td><td>Admin</td><td>Add result (auto-calculates grade)</td></tr>
+      <tr><td><span class="method put">PUT</span></td><td><code>/api/results/:id</code></td><td>Admin</td><td>Update result</td></tr>
+      <tr><td><span class="method delete">DELETE</span></td><td><code>/api/results/:id</code></td><td>Admin</td><td>Delete result</td></tr>
+    </tbody>
+  </table>
+
+  <!-- PAGES OVERVIEW -->
+  <h2 class="section" id="pages"><span class="num">9</span> Pages Overview</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>🔑 Login Page</h3>
+      <p>Split layout — school photo left, form right. Click <strong>Admin</strong> or <strong>Student</strong> demo buttons to auto-fill credentials. JWT stored in localStorage after login.</p>
+    </div>
+    <div class="card">
+      <h3>📊 Admin Dashboard</h3>
+      <p>4 stat cards (students/teachers/attendance/results), subject performance bar chart, attendance pie chart, recent students table.</p>
+    </div>
+    <div class="card">
+      <h3>👥 Student Management</h3>
+      <p>Searchable table with all students. Add/Edit opens a modal form. Delete removes student and their login account. Adding a student auto-creates a login.</p>
+    </div>
+    <div class="card">
+      <h3>🏫 Teacher Management</h3>
+      <p>Card grid layout. Each card shows name, subject badge (color-coded), email, phone, and qualification. Hover to reveal edit/delete buttons.</p>
+    </div>
+    <div class="card">
+      <h3>📅 Attendance Management</h3>
+      <p>Pick a date, mark Present/Absent for all 10 students with radio buttons. "Mark All Present/Absent" shortcut. Tab to view all historical records.</p>
+    </div>
+    <div class="card">
+      <h3>📝 Results Management</h3>
+      <p>Table with marks progress bars and grade badges. Filter by subject. Add result modal with student dropdown, subject, marks (0-100), exam type. Grade auto-calculated.</p>
+    </div>
+    <div class="card">
+      <h3>🎓 Student Dashboard</h3>
+      <p>Personal welcome banner with class/roll no. 3 stat cards. Radial attendance chart. Subject bar chart with color-coded grades. Recent results list.</p>
+    </div>
+    <div class="card">
+      <h3>📋 Student Attendance</h3>
+      <p>4 cards (total/present/absent/%). Green progress bar (red if below 75%). Full attendance history with month filter and Present/Absent badges.</p>
+    </div>
+    <div class="card">
+      <h3>🏆 Student Results</h3>
+      <p>Radar chart across all subjects. Best subject (green) and worst subject (red) highlight cards. Detailed list with per-subject progress bars and grades.</p>
+    </div>
+    <div class="card">
+      <h3>ℹ️ About School</h3>
+      <p>Hero banner image, stats grid, Mission &amp; Vision cards, Facilities section, photo gallery, Leadership team, contact info banner.</p>
+    </div>
+  </div>
+
+  <!-- FAQ / TROUBLESHOOTING -->
+  <h2 class="section" id="faq"><span class="num">10</span> Troubleshooting / FAQ</h2>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ The app shows "Login failed" when I sign in</div>
+    <div class="faq-a">MongoDB is not running. Start it first using the batch file or manually:<pre><code><span class="cmd">"C:\Users\rahul\AppData\Local\mongodb\mongodb-win32-x86_64-windows-7.0.14\bin\mongod.exe" --dbpath "C:\Users\rahul\AppData\Local\mongodb\data\db"</span></code></pre></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ Backend shows "EADDRINUSE" error on port 5000</div>
+    <div class="faq-a">A previous server is still running. Kill it in PowerShell:<pre><code><span class="cmd">Get-Process node | Stop-Process -Force</span></code></pre></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ Student dashboard shows no data</div>
+    <div class="faq-a">The student account needs to be linked to a Student record. Use <code>student@school.com</code> — it's linked to Arjun Sharma (CS001) in the seed data.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ I deleted all data accidentally — how to reset?</div>
+    <div class="faq-a">Just run the seeder again. It clears everything and re-creates fresh data:<pre><code><span class="cmd">cd C:\Users\rahul\Desktop\FSD-Project\server
+node seed/seed.js</span></code></pre></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ MongoDB stops after I close the terminal</div>
+    <div class="faq-a">MongoDB was started as a process, not a service. You must start it every time you restart your computer. Use the START-APP.bat file — it handles this automatically.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ How do I add a new student?</div>
+    <div class="faq-a">Login as admin → Students page → click "Add Student" button → fill the form → Submit. This creates both a Student record AND a login account with the email and password you set (defaults to password123).</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ Environment variables — what's in server/.env?</div>
+    <div class="faq-a"><pre><code>PORT=5000
+MONGO_URI=mongodb://localhost:27017/school_management
+JWT_SECRET=school_mgmt_jwt_secret_2024</code></pre></div>
+  </div>
+
+  <!-- VIVA TIPS -->
+  <h2 class="section" id="viva"><span class="num">11</span> Viva Tips</h2>
+  <div class="card">
+    <h3>🎯 Key Concepts to Explain</h3>
+    <ul style="padding-left:20px; color:#475569; line-height:2;">
+      <li><strong>MVC Architecture</strong> — Models (schemas), Controllers (logic), Routes (endpoints), all separate</li>
+      <li><strong>JWT Authentication</strong> — Token issued on login, sent in Authorization header on every request, verified by middleware</li>
+      <li><strong>Role-Based Access</strong> — <code>protect</code> middleware checks JWT, <code>adminOnly</code> middleware checks role before sensitive operations</li>
+      <li><strong>React Context API</strong> — <code>AuthContext</code> stores user globally, avoids prop-drilling across components</li>
+      <li><strong>Protected Routes</strong> — <code>ProtectedRoute</code> component redirects unauthenticated users, role-checks before rendering pages</li>
+      <li><strong>Mongoose Middleware</strong> — <code>pre('save')</code> hook hashes passwords and calculates grades automatically</li>
+      <li><strong>Axios Interceptors</strong> — Attaches JWT token to every outgoing request automatically; redirects to login on 401</li>
+      <li><strong>Recharts</strong> — BarChart for performance, PieChart for attendance, RadialBarChart for attendance %, RadarChart for subject overview</li>
+      <li><strong>Upsert Pattern</strong> — Attendance marking uses find-then-update-or-create to avoid duplicates for same student+date</li>
+      <li><strong>Vite Proxy</strong> — Frontend dev server proxies <code>/api</code> requests to <code>localhost:5000</code>, so CORS issues don't happen in development</li>
+    </ul>
+  </div>
+
+  <div class="highlight green" style="margin-top:20px;">
+    <strong>Pro tip for demo:</strong> Start with the Login page, click the Admin demo button, show the dashboard charts, then add a new student live, mark attendance, add a result, then log out and log in as student to show their personal view. This covers the full CRUD cycle in under 3 minutes.
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong>EduManage – School Management System</strong><br>
+  Final Year Project · MERN Stack · Built with React + Express + MongoDB
+</div>
+
+</body>
+</html>
